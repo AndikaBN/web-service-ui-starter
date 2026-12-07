@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-paper: var(--surface-paper);
+    --color-surface: var(--surface-card);
+    --color-subtle: var(--surface-subtle);
+    --color-contrast: var(--surface-contrast);
+    --color-contrast-subtle: var(--surface-contrast-subtle);
+
+    --color-ink: var(--text-ink);
+    --color-muted: var(--text-muted);
+    --color-subtle-muted: var(--text-subtle-muted);
+    --color-on-contrast: var(--text-on-contrast);
+    --color-muted-contrast: var(--text-muted-contrast);
+
+    --color-hairline: var(--border-hairline);
+    --color-control: var(--border-control);
+    --color-contrast-border: var(--border-contrast);
+
+    --color-accent: var(--accent-main);
+    --color-accent-hover: var(--accent-hover);
+    --color-on-accent: var(--accent-on);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-soft-ink: var(--accent-soft-ink);
+    --color-accent-contrast: var(--accent-on-contrast);
+
+    --color-primary-btn: var(--btn-primary-bg);
+    --color-primary-btn-hover: var(--btn-primary-hover);
+    --color-on-primary-btn: var(--btn-primary-text);
+
+    --color-success-bg: var(--status-success-bg);
+    --color-success-ink: var(--status-success-ink);
+    --color-success-border: var(--status-success-border);
+
+    --color-danger-bg: var(--status-danger-bg);
+    --color-danger-ink: var(--status-danger-ink);
+    --color-danger-border: var(--status-danger-border);
+
+    --color-warning-bg: var(--status-warning-bg);
+    --color-warning-ink: var(--status-warning-ink);
+    --color-warning-border: var(--status-warning-border);
+}
+
+:root {
+    color-scheme: light;
+    --header-height: 4.5rem;
+
+    --surface-paper: #F5F3EF;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #EAE5DC;
+    --surface-contrast: #161513;
+    --surface-contrast-subtle: #23211E;
+
+    --text-ink: #141311;
+    --text-muted: #524E48;
+    --text-subtle-muted: #4A4640;
+    --text-on-contrast: #F6F3EE;
+    --text-muted-contrast: #B8B2A8;
+
+    --border-hairline: #DED8CE;
+    --border-control: #827B70;
+    --border-contrast: #34312C;
+
+    --accent-main: #B33A10;
+    --accent-hover: #922D0B;
+    --accent-on: #FFFFFF;
+    --accent-soft: #FBECE6;
+    --accent-soft-ink: #8E2D0C;
+    --accent-on-contrast: #F58A60;
+
+    --btn-primary-bg: #141311;
+    --btn-primary-hover: #2E2B27;
+    --btn-primary-text: #FFFFFF;
+
+    --status-success-bg: #EAF5EE;
+    --status-success-ink: #1B5A38;
+    --status-success-border: #A8D5B9;
+
+    --status-danger-bg: #FDF0F1;
+    --status-danger-ink: #9F1D26;
+    --status-danger-border: #E5B0B4;
+
+    --status-warning-bg: #FEF6E6;
+    --status-warning-ink: #7C4A03;
+    --status-warning-border: #E6C78B;
+
+    --focus-ring: #B33A10;
+    --hover-lift-shadow: 0 14px 32px -14px rgb(20 19 17 / 16%);
+}
+
+html.dark {
+    color-scheme: dark;
+
+    --surface-paper: #11100F;
+    --surface-card: #1B1917;
+    --surface-subtle: #25221F;
+    --surface-contrast: #24211E;
+    --surface-contrast-subtle: #2E2A26;
+
+    --text-ink: #F4F1EB;
+    --text-muted: #B6B0A6;
+    --text-subtle-muted: #C2BCB2;
+    --text-on-contrast: #F6F3EE;
+    --text-muted-contrast: #C2BCB2;
+
+    --border-hairline: #322E29;
+    --border-control: #7B746B;
+    --border-contrast: #443F38;
+
+    --accent-main: #F28256;
+    --accent-hover: #F79B76;
+    --accent-on: #11100F;
+    --accent-soft: #381F15;
+    --accent-soft-ink: #F7A584;
+    --accent-on-contrast: #F58A60;
+
+    --btn-primary-bg: #F4F1EB;
+    --btn-primary-hover: #DDD7CD;
+    --btn-primary-text: #11100F;
+
+    --status-success-bg: #13291D;
+    --status-success-ink: #7EE0A6;
+    --status-success-border: #26543A;
+
+    --status-danger-bg: #2E1518;
+    --status-danger-ink: #FCA5A8;
+    --status-danger-border: #692C33;
+
+    --status-warning-bg: #2B200E;
+    --status-warning-ink: #F9CA7A;
+    --status-warning-border: #63481D;
+
+    --focus-ring: #F58A60;
+    --hover-lift-shadow: 0 16px 34px -14px rgb(0 0 0 / 55%);
+}
+
+@layer base {
+    html {
+        scroll-padding-top: calc(var(--header-height) + 1.5rem);
+        background-color: var(--surface-paper);
+        color: var(--text-ink);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--surface-paper);
+        color: var(--text-ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+    }
+
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+        color: inherit;
+    }
+
+    /* Restore pointer cursor across native and ARIA interactive controls after Tailwind preflight. */
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(> input[type="checkbox"], > input[type="radio"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="switch"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"],
+    input[type="range"],
+    input[type="color"] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: var(--accent-soft);
+        color: var(--accent-soft-ink);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: none !important;
+}
+
+.page-shell {
+    width: min(100% - 2rem, 80rem);
+    margin-inline: auto;
+}
+
+.page-shell-wide {
+    width: min(100% - 2rem, 90rem);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.editorial-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 5vw, 4.125rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+}
+
+.editorial-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+}
+
+.editorial-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+}
+
+.card-interactive {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
+}
+
+.card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-lift-shadow);
+}
+
+/* Scroll-reveal transitions for MOTION 2; stays visible immediately without JS or under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html.js-enabled [data-reveal] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.js-enabled [data-reveal="visible"] {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.field-input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--border-control);
+    border-radius: 0.5rem;
+    background-color: var(--surface-card);
+    color: var(--text-ink);
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.field-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.88;
+}
+
+.field-input:focus-visible {
+    border-color: var(--accent-main);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+
+.field-input[aria-invalid="true"] {
+    border-color: var(--status-danger-ink);
+}
+
+.field-input:disabled {
+    opacity: 0.55;
+    background-color: var(--surface-subtle);
+}
+
+.btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background-color: var(--accent-main);
+    color: var(--accent-on);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn-accent:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-accent:disabled {
+    opacity: 0.45;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.45;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-control);
+    background-color: var(--surface-card);
+    color: var(--text-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-subtle);
+    border-color: var(--text-ink);
+}
+
+.btn-secondary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-on-contrast {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background-color: #F6F3EE;
+    color: #161513;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-on-contrast:hover:not(:disabled) {
+    background-color: #E3DDD3;
+}
+
+.btn-on-contrast:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-accent-contrast {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    background-color: #F28256;
+    color: #161513;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-accent-contrast:hover:not(:disabled) {
+    background-color: #F79B76;
+}
+
+.btn-accent-contrast:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--status-danger-border);
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    touch-action: manipulation;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+    border-color: var(--status-danger-ink);
+}
+
+dialog.confirm-dialog::backdrop {
+    background-color: rgb(20 19 17 / 64%);
+}
+
+/* Collapse admin rail cleanly on desktop without clipping labels mid-word. */
+@media (min-width: 1024px) {
+    [data-admin-shell][data-collapsed="true"] {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+
+    [data-admin-shell][data-collapsed="true"] [data-rail-text],
+    [data-admin-shell][data-collapsed="true"] [data-rail-group-label] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    [data-admin-shell][data-collapsed="true"] [data-rail-link] {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    [data-admin-shell][data-collapsed="true"] [data-rail-header] {
+        justify-content: center;
+    }
+}
+
+/* Match Laravel's built-in pagination links to light and dark tokens. */
+nav[aria-label="Pagination Navigation"] a,
+nav[aria-label="Pagination Navigation"] span[aria-current="page"] > span,
+nav[aria-label="Pagination Navigation"] span[aria-disabled="true"] > span {
+    background-color: var(--surface-card) !important;
+    border-color: var(--border-hairline) !important;
+    color: var(--text-ink) !important;
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+nav[aria-label="Pagination Navigation"] span[aria-current="page"] > span {
+    background-color: var(--accent-main) !important;
+    border-color: var(--accent-main) !important;
+    color: var(--accent-on) !important;
+    font-weight: 600;
+}
+
+nav[aria-label="Pagination Navigation"] a:hover {
+    background-color: var(--surface-subtle) !important;
+}
+
+nav[aria-label="Pagination Navigation"] p {
+    color: var(--text-muted) !important;
+}
